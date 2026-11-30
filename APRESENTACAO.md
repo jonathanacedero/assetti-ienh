@@ -50,4 +50,4 @@ Reduza a largura da janela. As opções do menu passam para outra linha. Em Cada
 
 O fluxo preparado começa com o código no GitHub. A Vercel importa o repositório, recebe duas variáveis públicas e gera o site com npm run build. O Supabase mantém o banco e o login. O endereço definitivo precisa ser autorizado no retorno de confirmação de e-mail.
 
-A publicação externa ainda depende da autenticação nas plataformas. Na defesa, mostrem a URL pública e o histórico do deploy depois de validá-los.
+O código está no GitHub e o banco está hospedado no Supabase Free. O deploy na Vercel aguarda a conclusão do cadastro da conta. Na defesa, mostrem a URL pública e o histórico do deploy depois de validá-los.
