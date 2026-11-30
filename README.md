@@ -4,7 +4,7 @@ Projeto de Análise e Desenvolvimento de Sistemas da Faculdade IENH. Uma empresa
 
 **Integrantes:** Jonathan Ruan Barros Acedero, Guilherme Mayer Pinto, Nikolas Lopes e Pedro Vedovatto.
 
-**Site na Vercel:** publicação pendente. **GitHub:** https://github.com/jonathanacedero/assetti-ienh
+**Site na Vercel:** https://assetti-ienh-3zc5.vercel.app. **GitHub:** https://github.com/jonathanacedero/assetti-ienh
 
 O projeto gratuito do Supabase está configurado com os três cadastros e duas contas demonstrativas. As instruções abaixo permitem reproduzir a configuração em outro projeto. As senhas são entregues separadamente.
 
