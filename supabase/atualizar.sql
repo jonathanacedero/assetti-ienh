@@ -1,0 +1,14 @@
+begin;
+drop policy if exists leitura on public.categorias;
+drop policy if exists administracao on public.categorias;
+drop policy if exists inventario on public.categorias;
+create policy inventario on public.categorias for all to authenticated using (true) with check (true);
+drop policy if exists leitura on public.setores;
+drop policy if exists administracao on public.setores;
+drop policy if exists inventario on public.setores;
+create policy inventario on public.setores for all to authenticated using (true) with check (true);
+drop policy if exists leitura on public.equipamentos;
+drop policy if exists administracao on public.equipamentos;
+drop policy if exists inventario on public.equipamentos;
+create policy inventario on public.equipamentos for all to authenticated using (true) with check (true);
+commit;
