@@ -15,7 +15,6 @@ export interface Equipamento {
 }
 export interface Usuario {
   id: string;
-  administrador: boolean;
 }
 export const titulos = {
   equipamentos: "Equipamentos",
