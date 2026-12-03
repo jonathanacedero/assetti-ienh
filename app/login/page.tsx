@@ -20,7 +20,7 @@ export default function Login() {
     if (!banco || ocupado) return;
     const dados = new FormData(evento.currentTarget);
     const credenciais = {
-      email: String(dados.get("email")).trim(),
+      email: String(dados.get("usuario")).trim().toLowerCase() + "@assetti.example",
       password: String(dados.get("senha")),
     };
     setOcupado(true);
@@ -28,20 +28,17 @@ export default function Login() {
     try {
       // O Supabase Auth recebe a senha e gerencia a sessão.
       const resposta = cadastro
-        ? await banco.auth.signUp({
-            ...credenciais,
-            options: { emailRedirectTo: window.location.origin + "/login" },
-          })
+        ? await banco.auth.signUp(credenciais)
         : await banco.auth.signInWithPassword(credenciais);
       if (resposta.error) {
         setMensagem(
           cadastro
             ? "Cadastro não realizado. Confira os dados e tente novamente."
-            : "Confira o e-mail, a senha e a confirmação do cadastro.",
+            : "Confira o usuário e a senha.",
         );
       } else if (!resposta.data.session) {
         setMensagem(
-          "Confira seu e-mail para confirmar o cadastro. Depois, entre com sua senha.",
+          "O cadastro precisa ser habilitado pelo responsável pelo sistema.",
         );
         setCadastro(false);
       } else router.replace("/");
@@ -61,13 +58,13 @@ export default function Login() {
           <h1>{cadastro ? "Criar conta" : "Entrar"}</h1>
           <p className="my-4 text-slate-600">
             {cadastro
-              ? "Crie uma conta para consultar o inventário."
+              ? "Crie uma conta para gerenciar o inventário."
               : "Acesse o inventário de equipamentos de informática."}
           </p>
           <form onSubmit={enviar} className="space-y-4">
             <label>
-              E-mail
-              <input type="email" name="email" autoComplete="email" required />
+              Usuário
+              <input type="text" name="usuario" autoComplete="username" pattern="[a-zA-Z0-9_]{3,32}" title="Use de 3 a 32 letras sem acento, números ou sublinhados" required />
             </label>
             <label>
               Senha
