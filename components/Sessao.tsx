@@ -32,7 +32,6 @@ export default function Sessao({ children }: { children: React.ReactNode }) {
         pessoa
           ? {
               id: pessoa.id,
-              administrador: pessoa.app_metadata.papel === "admin",
             }
           : null,
       );

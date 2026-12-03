@@ -22,7 +22,7 @@ const vazio = {
 };
 
 export default function Cadastro({ tabela }: { tabela: Tabela }) {
-  const admin = usePerfil()?.administrador;
+  const autenticado = Boolean(usePerfil());
   const equipamentos = tabela === "equipamentos";
   const [linhas, setLinhas] = useState<Registro[]>([]);
   const [categorias, setCategorias] = useState<Categoria[]>([]);
@@ -89,7 +89,7 @@ export default function Cadastro({ tabela }: { tabela: Tabela }) {
   }
   async function salvar(evento: FormEvent) {
     evento.preventDefault();
-    if (!banco || !admin || ocupado) return;
+    if (!banco || !autenticado || ocupado) return;
     const nome = campos.nome.trim();
     if (!nome) {
       setMensagem("Informe um nome.");
@@ -139,7 +139,7 @@ export default function Cadastro({ tabela }: { tabela: Tabela }) {
   async function excluir(item: Registro) {
     if (
       !banco ||
-      !admin ||
+      !autenticado ||
       ocupado ||
       !window.confirm("Excluir “" + item.nome + "”?")
     )
@@ -210,7 +210,7 @@ export default function Cadastro({ tabela }: { tabela: Tabela }) {
         <h1>{titulos[tabela]}</h1>
         <p className="mt-2 text-slate-600">{descricoes[tabela]}</p>
       </header>
-      {admin && (
+      {autenticado && (
         <form className="painel space-y-5" onSubmit={salvar}>
           <h2>{editando === null ? "Novo registro" : "Editar registro"}</h2>
           <fieldset disabled={ocupado} className="grid gap-4 sm:grid-cols-2">
@@ -276,7 +276,7 @@ export default function Cadastro({ tabela }: { tabela: Tabela }) {
                     ...(equipamentos
                       ? ["Marca", "Modelo", "Categoria", "Setor"]
                       : ["Descrição"]),
-                    ...(admin ? ["Ações"] : []),
+                    ...(autenticado ? ["Ações"] : []),
                   ].map((t) => (
                     <th key={t} scope="col">
                       {t}
@@ -305,7 +305,7 @@ export default function Cadastro({ tabela }: { tabela: Tabela }) {
                     ) : (
                       <td>{item.descricao || "—"}</td>
                     )}
-                    {admin && (
+                    {autenticado && (
                       <td>
                         <div className="flex gap-1">
                           <button
